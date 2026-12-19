@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CoZy MooD | أزياء كاجوال مريحة وعصرية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            brand: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cozy: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              sand: '#EFE8DD',
+              taupe: '#D6C7B2',
+              espresso: '#2C241E',
+              mocha: '#5C4B3E',
+              terracotta: '#B86B4B',
+              sage: '#6E7F6B',
+              sky: '#3B82F6',
+              blush: '#EC4899'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C241E;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.03em;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C7B2;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cozy-terracotta selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- =========================================================
+       1. CUSTOMER STOREFRONT VIEW (واجهة العميل الفورية)
+  ========================================================== -->
+  <div id="customer-view" class="flex-1 flex flex-col">
+    
+    <!-- Top Announcement Bar -->
+    <div id="announcement-bar" class="bg-cozy-espresso text-cozy-bg text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+      <span id="announcement-text">✨ أهلاً بكِ في CoZy MooD — توصيل سريع لجميع المحافظات والمعاينة عند الاستلام ✨</span>
+    </div>
+
+    <!-- Main Customer Header -->
+    <header class="sticky top-0 z-30 bg-cozy-bg/95 backdrop-blur-md border-b border-cozy-sand">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+        <!-- Pajama Heart & Pink Bow Logo + CoZy MooD -->
+        <a href="#" onclick="switchView('customer'); return false;" class="flex items-center gap-3 group">
+          <div class="relative w-13 h-13 rounded-full bg-[#F8F4EC] border border-cozy-taupe/70 flex items-center justify-center shadow-xs group-hover:scale-105 transition overflow-hidden">
+            <svg class="w-11 h-11" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CoZy MooD Pajama Bow Heart Logo">
+              <circle cx="40" cy="40" r="38" fill="#F8F4EC"/>
+              <path d="M40 12V18" stroke="#6E7885" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M40 12C40 9.5 43 8 44.5 10C46 12 43.5 14 40 14" stroke="#6E7885" stroke-width="2.2" fill="none"/>
+              <path d="M24 26L56 26L65 54L56 57L50 38L50 67L30 67L30 38L24 57L15 54L24 26Z" fill="#FFFDF9" stroke="#2D3A4B" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M32 26L40 37L48 26" fill="#FFFDF9" stroke="#2D3A4B" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="40" y1="37" x2="40" y2="67" stroke="#2D3A4B" stroke-width="2"/>
+              <path d="M40 54C40 54 31 48.2 31 42.3C31 39.7 33.1 37.8 35.5 37.8C37.1 37.8 38.6 38.7 40 40.1C41.4 38.7 42.9 37.8 44.5 37.8C46.9 37.8 49 39.7 49 42.3C49 48.2 40 54 40 54Z" fill="#7FB3E6" stroke="#2D3A4B" stroke-width="1.6"/>
+              <path d="M40 21C36 16.5 29.5 16 28 19.5C26.5 23 33.5 24.5 40 22Z" fill="#F3B5C6" stroke="#2D3A4B" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M40 21C44 16.5 50.5 16 52 19.5C53.5 23 46.5 24.5 40 22Z" fill="#F3B5C6" stroke="#2D3A4B" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M37.5 22.8L34.5 28M42.5 22.8L45.5 28" stroke="#2D3A4B" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="40" cy="21.5" r="2.8" fill="#F9CED9" stroke="#2D3A4B" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-logo text-2xl sm:text-3xl font-bold text-cozy-espresso leading-none" dir="ltr">CoZy MooD</h1>
+            <p class="text-[11px] text-cozy-mocha font-semibold mt-1">بيجامات وأزياء مريحة</p>
+          </div>
+        </a>
+
+        <!-- Quick WhatsApp Contact -->
+        <div class="flex items-center gap-2">
+          <a id="header-wa-btn" href="https://wa.me/201155217500" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span class="hidden sm:inline">01155217500</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Welcome Banner with Pajama Bow Heart Emblem & CoZy MooD -->
+    <section class="max-w-6xl mx-auto w-full px-4 pt-5 pb-3">
+      <div class="bg-gradient-to-l from-cozy-sand/90 via-cozy-sand/60 to-white border border-cozy-taupe/50 rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right max-w-2xl">
+          <div class="w-20 h-20 rounded-full bg-[#F8F4EC] border-2 border-cozy-taupe/70 flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CoZy MooD Emblem">
+              <circle cx="40" cy="40" r="38" fill="#F8F4EC"/>
+              <path d="M40 12V18" stroke="#6E7885" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M40 12C40 9.5 43 8 44.5 10C46 12 43.5 14 40 14" stroke="#6E7885" stroke-width="2.2" fill="none"/>
+              <path d="M24 26L56 26L65 54L56 57L50 38L50 67L30 67L30 38L24 57L15 54L24 26Z" fill="#FFFDF9" stroke="#2D3A4B" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M32 26L40 37L48 26" fill="#FFFDF9" stroke="#2D3A4B" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="40" y1="37" x2="40" y2="67" stroke="#2D3A4B" stroke-width="2"/>
+              <path d="M40 54C40 54 31 48.2 31 42.3C31 39.7 33.1 37.8 35.5 37.8C37.1 37.8 38.6 38.7 40 40.1C41.4 38.7 42.9 37.8 44.5 37.8C46.9 37.8 49 39.7 49 42.3C49 48.2 40 54 40 54Z" fill="#7FB3E6" stroke="#2D3A4B" stroke-width="1.6"/>
+              <path d="M40 21C36 16.5 29.5 16 28 19.5C26.5 23 33.5 24.5 40 22Z" fill="#F3B5C6" stroke="#2D3A4B" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M40 21C44 16.5 50.5 16 52 19.5C53.5 23 46.5 24.5 40 22Z" fill="#F3B5C6" stroke="#2D3A4B" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M37.5 22.8L34.5 28M42.5 22.8L45.5 28" stroke="#2D3A4B" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="40" cy="21.5" r="2.8" fill="#F9CED9" stroke="#2D3A4B" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-cozy-espresso leading-snug mb-1.5">
+              <span class="brand-logo text-cozy-espresso" dir="ltr">CoZy MooD</span>
+            </h2>
+            <p class="text-sm text-cozy-mocha leading-relaxed">
+              خامات ناعمة وتصميمات مريحة تناسب يومك. اختاري الموديل والمقاس واللون واطلبي مباشرة عبر واتساب في ثوانٍ.
+            </p>
+          </div>
+        </div>
+
+        <!-- Three Highlighted Store Policy Badges -->
+        <div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-2 text-xs sm:text-sm font-bold text-cozy-espresso">
+          <div class="bg-white/95 px-4 py-2.5 rounded-2xl border border-cozy-sand flex items-center justify-center lg:justify-start gap-2.5 shadow-2xs">
+            <span class="text-lg leading-none" role="img" aria-label="معاينة">👀</span>
+            <span>المعاينة عند الاستلام</span>
+          </div>
+          <div class="bg-white/95 px-4 py-2.5 rounded-2xl border border-cozy-sand flex items-center justify-center lg:justify-start gap-2.5 shadow-2xs">
+            <span class="text-lg leading-none" role="img" aria-label="توصيل">🚚</span>
+            <span>الأوردر بيوصل من 1 يوم لـ 4 أيام</span>
+          </div>
+          <div class="bg-white/95 px-4 py-2.5 rounded-2xl border border-cozy-sand flex items-center justify-center lg:justify-start gap-2.5 shadow-2xs">
+            <span class="text-lg leading-none" role="img" aria-label="ديبوزيت">💳</span>
+            <span>دفع ديبوزيت للأوردرات فوق 2000 ج</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Product Catalog Grid -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-4 flex-1">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-cozy-espresso">الموديلات المتاحة</h3>
+          <p class="text-xs text-cozy-mocha mt-0.5">اختاري المقاس واللون واضغطي لطلب الموديل فوراً</p>
+        </div>
+        <span id="models-count-badge" class="bg-cozy-sand text-cozy-espresso text-xs font-bold px-3 py-1.5 rounded-xl">
+          4 موديلات متاحة
+        </span>
+      </div>
+
+      <!-- Dynamic Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="catalog-empty" class="hidden text-center py-14 bg-white rounded-3xl border border-cozy-sand p-6">
+        <div class="w-16 h-16 bg-cozy-sand rounded-full flex items-center justify-center mx-auto mb-4 text-cozy-mocha text-2xl">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <h4 class="text-lg font-bold text-cozy-espresso mb-1">نجهز لكِ موديلات جديدة حالياً</h4>
+        <p class="text-sm text-cozy-mocha mb-4">تواصلي معنا على واتساب لمعرفة أحدث القطع المتوفرة.</p>
+        <a id="empty-wa-btn" href="https://wa.me/201155217500" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-emerald-600 text-white font-bold px-5 py-3 rounded-2xl text-sm">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          تواصلي عبر واتساب
+        </a>
+      </div>
+    </main>
+
+    <!-- Store Policies & Footer -->
+    <footer class="mt-10 bg-white border-t border-cozy-sand">
+      <div class="max-w-6xl mx-auto px-4 py-7">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pb-6 border-b border-cozy-sand">
+          <div class="bg-cozy-bg rounded-2xl p-4 border border-cozy-sand/80">
+            <h4 class="font-bold text-cozy-espresso text-sm mb-1.5 flex items-center gap-2">
+              <i class="fa-solid fa-rotate-left text-cozy-terracotta"></i>
+              سياسة المعاينة والاستبدال
+            </h4>
+            <p class="text-xs text-cozy-mocha leading-relaxed">
+              متاح المعاينة عند الاستلام للتأكد من الخامة والمقاس، كما يتوفر استبدال المقاس خلال ٤٨ ساعة من الاستلام بشرط بقاء القطعة بحالتها الأصلية.
+            </p>
+          </div>
+          <div class="bg-cozy-bg rounded-2xl p-4 border border-cozy-sand/80 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-cozy-espresso text-sm mb-1 flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-emerald-600"></i>
+                خدمة العملاء والطلبات السريعة
+              </h4>
+              <p class="text-xs text-cozy-mocha">للاستفسار عن المقاسات أو متابعة الشحن تواصلي معنا مباشرة:</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <span id="footer-wa-display" class="font-bold text-sm text-cozy-espresso" dir="ltr">01155217500</span>
+              <a id="footer-wa-link" href="https://wa.me/201155217500" target="_blank" rel="noopener"
+                 class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition">
+                ابدأ المحادثة <i class="fa-solid fa-arrow-left mr-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cozy-mocha">
+          <p>© 2026 <span class="brand-logo font-bold text-cozy-espresso" dir="ltr">CoZy MooD</span> — جميع الحقوق محفوظة.</p>
+          <!-- Owner Admin Entry Button -->
+          <button onclick="switchView('admin')"
+                  class="inline-flex items-center gap-1.5 text-cozy-espresso font-bold bg-cozy-sand/70 hover:bg-cozy-sand px-3.5 py-2 rounded-xl transition cursor-pointer">
+            <i class="fa-solid fa-lock text-[11px]"></i>
+            <span>دخول الإدارة</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       2. CUSTOMER QUICK ORDER MODAL (نافذة تأكيد الطلب)
+  ========================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[93vh] overflow-y-auto animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-cozy-sand">
+        <h3 class="text-lg font-extrabold text-cozy-espresso">تأكيد طلب الموديل عبر واتساب</h3>
+        <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-cozy-bg text-cozy-mocha hover:text-cozy-espresso flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Selected Model Preview -->
+      <div class="flex items-center gap-3.5 bg-cozy-bg p-3 rounded-2xl my-3.5 border border-cozy-sand">
+        <img id="order-modal-img" src="" alt="صورة الموديل" class="w-16 h-20 object-cover rounded-xl bg-cozy-sand shrink-0" />
+        <div class="min-w-0 flex-1">
+          <h4 id="order-modal-title" class="font-bold text-cozy-espresso text-base truncate"></h4>
+          <p id="order-modal-desc" class="text-xs text-cozy-mocha line-clamp-1 mt-0.5"></p>
+          <span id="order-modal-price" class="inline-block mt-1 text-xs font-bold text-cozy-terracotta bg-white px-2.5 py-0.5 rounded-lg border border-cozy-sand hidden"></span>
+        </div>
+      </div>
+
+      <form id="whatsapp-order-form" onsubmit="submitWhatsAppOrder(event)" class="space-y-3">
+        <!-- Size & Color Selectors -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">اختاري المقاس *</label>
+            <select id="order-size" required class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-cozy-espresso"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">اختاري اللون *</label>
+            <select id="order-color" required class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-cozy-espresso"></select>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div>
+          <label class="block text-xs font-bold text-cozy-espresso mb-1">الاسم بالكامل *</label>
+          <input type="text" id="order-customer-name" required placeholder="اكتبي اسمك الثنائي أو الثلاثي"
+                 class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+        </div>
+
+        <!-- Primary & Alternative Phone Numbers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">رقم الموبايل (واتساب) *</label>
+            <input type="tel" id="order-customer-phone" inputmode="tel" required placeholder="01xxxxxxxxx"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">رقم موبايل بديل (اختياري / للطوارئ)</label>
+            <input type="tel" id="order-customer-alt-phone" inputmode="tel" placeholder="01xxxxxxxxx"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+        </div>
+
+        <!-- One-Tap GPS Location & Courier Fast Landmark -->
+        <div class="bg-cozy-bg/90 border border-cozy-taupe/60 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-cozy-espresso">
+              📍 اللوكيشن لمندوب الشحن (لتوصيل أسرع)
+            </label>
+          </div>
+          <button type="button" id="detect-gps-btn" onclick="detectCustomerLocation()"
+                  class="w-full bg-white hover:bg-cozy-sand/60 active:scale-[0.99] text-cozy-espresso border border-cozy-taupe font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer">
+            <i id="gps-btn-icon" class="fa-solid fa-location-crosshairs text-cozy-terracotta text-sm"></i>
+            <span id="gps-btn-text">تحديد موقعي الحالي تلقائياً (GPS) 📍</span>
+          </button>
+          <input type="text" id="order-customer-location"
+                 placeholder="الصقي رابط اللوكيشن أو اكتبي علامة مميزة لمندوب الشحن..."
+                 class="w-full bg-white border border-cozy-taupe/70 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-cozy-espresso" />
+          <p id="gps-status-msg" class="text-[11px] text-cozy-mocha hidden"></p>
+        </div>
+
+        <!-- Detailed Address -->
+        <div>
+          <label class="block text-xs font-bold text-cozy-espresso mb-1">المحافظة والعنوان بالتفصيل *</label>
+          <textarea id="order-customer-address" rows="2" required placeholder="مثال: القاهرة - مدينة نصر - شارع..."
+                    class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-cozy-espresso"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm sm:text-base transition cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>إرسال الطلب على واتساب الآن</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. OWNER ADMIN PANEL VIEW (لوحة تحكم الإدارة المحمية بباسورد)
+  ========================================================== -->
+  <div id="admin-view" class="hidden flex-1 flex flex-col bg-cozy-bg">
+    
+    <!-- Admin Top Navigation Bar -->
+    <header class="bg-cozy-espresso text-cozy-bg sticky top-0 z-30 shadow-md">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cozy-terracotta text-white flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base leading-tight">لوحة تحكم <span class="brand-logo" dir="ltr">CoZy MooD</span></h1>
+            <p class="text-[11px] text-cozy-taupe">إدارة الموديلات والصور الفورية</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="switchView('customer')"
+                  class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-eye"></i>
+            <span>معاينة كعميل</span>
+          </button>
+          <button id="admin-logout-btn" onclick="lockAdminPanel()"
+                  class="hidden bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer" title="قفل لوحة التحكم">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP A: ADMIN PASSWORD GATE -->
+    <div id="admin-auth-gate" class="flex-1 flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-lg border border-cozy-sand animate-fade">
+        <div class="w-16 h-16 rounded-2xl bg-cozy-sand text-cozy-espresso flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <!-- First Time Password Setup Form -->
+        <form id="admin-setup-form" onsubmit="handleAdminSetup(event)" class="hidden space-y-4">
+          <div class="text-center">
+            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">إعداد لأول مرة</span>
+            <h2 class="text-xl font-extrabold text-cozy-espresso">تعيين باسورد لوحة التحكم</h2>
+            <p class="text-xs text-cozy-mocha mt-1 leading-relaxed">
+              أنشئ كلمة مرور خاصة بك الآن لحماية صفحة إضافة الصور وتعديل المنتجات.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">كلمة المرور الجديدة (4 أحرف أو أرقام على الأقل)</label>
+            <input type="password" id="setup-pass-1" minlength="4" required placeholder="أدخل كلمة المرور الجديدة"
+                   class="w-full bg-cozy-bg border border-cozy-taupe rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">تأكيد كلمة المرور</label>
+            <input type="password" id="setup-pass-2" minlength="4" required placeholder="أعد كتابة كلمة المرور"
+                   class="w-full bg-cozy-bg border border-cozy-taupe rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-cozy-espresso hover:bg-cozy-mocha text-white font-bold py-3.5 rounded-2xl shadow-md transition cursor-pointer">
+            حفظ الباسورد وفتح لوحة التحكم
+          </button>
+        </form>
+
+        <!-- Existing Password Login Form -->
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+          <div class="text-center">
+            <h2 class="text-xl font-extrabold text-cozy-espresso">تسجيل دخول الإدارة</h2>
+            <p class="text-xs text-cozy-mocha mt-1">
+              هذه الصفحة مخصصة لصاحب متجر <span class="brand-logo font-bold" dir="ltr">CoZy MooD</span> فقط.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">كلمة المرور</label>
+            <div class="relative">
+              <input type="password" id="login-pass-input" required placeholder="اكتب باسورد الإدارة هنا"
+                     class="w-full bg-cozy-bg border border-cozy-taupe rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cozy-espresso" />
+              <button type="button" onclick="togglePassVisibility('login-pass-input')"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 text-cozy-mocha text-sm p-1">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-cozy-espresso hover:bg-cozy-mocha text-white font-bold py-3.5 rounded-2xl shadow-md transition cursor-pointer">
+            دخول إلى لوحة التحكم
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-cozy-sand text-center">
+          <button onclick="switchView('customer')" class="text-xs font-bold text-cozy-mocha hover:text-cozy-espresso cursor-pointer">
+            <i class="fa-solid fa-arrow-right ml-1"></i> العودة لصفحة العميل
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP B: UNLOCKED ADMIN DASHBOARD -->
+    <div id="admin-dashboard" class="hidden max-w-5xl mx-auto w-full px-4 py-6 space-y-6 animate-fade">
+      
+      <!-- Navigation Tabs -->
+      <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-cozy-sand shadow-xs">
+        <button id="tab-btn-add" onclick="switchAdminTab('add')"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-cozy-espresso text-white transition cursor-pointer flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-plus-circle"></i>
+          <span>إضافة موديل</span>
+        </button>
+        <button id="tab-btn-manage" onclick="switchAdminTab('manage')"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-cozy-mocha hover:bg-cozy-bg transition cursor-pointer flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-shirt"></i>
+          <span>الموديلات (<span id="admin-models-count">0</span>)</span>
+        </button>
+        <button id="tab-btn-settings" onclick="switchAdminTab('settings')"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-cozy-mocha hover:bg-cozy-bg transition cursor-pointer flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-gear"></i>
+          <span>الإعدادات</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: ADD / EDIT MODEL FORM -->
+      <section id="admin-tab-add" class="bg-white rounded-3xl p-5 sm:p-7 border border-cozy-sand shadow-xs">
+        <div class="flex items-center justify-between mb-5 pb-3 border-b border-cozy-sand">
+          <div>
+            <h2 id="form-section-title" class="text-lg sm:text-xl font-extrabold text-cozy-espresso">إضافة موديل جديد</h2>
+            <p class="text-xs text-cozy-mocha mt-0.5">ارفع الصورة من الآيفون مباشرة وسيتم ضغطها وحفظها فوراً</p>
+          </div>
+          <button id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl cursor-pointer">
+            إلغاء التعديل
+          </button>
+        </div>
+
+        <form id="product-editor-form" onsubmit="saveProductToStore(event)" class="space-y-4">
+          <input type="hidden" id="edit-product-id" value="" />
+
+          <!-- Photo Upload from iPhone / Camera with Instant Canvas Compression -->
+          <div class="bg-cozy-bg rounded-2xl p-4 border-2 border-dashed border-cozy-taupe">
+            <label class="block text-xs font-extrabold text-cozy-espresso mb-2">
+              صورة الموديل (اختر من استوديو الآيفون أو الكاميرا) *
+            </label>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-32 h-40 rounded-2xl bg-white border border-cozy-sand overflow-hidden flex items-center justify-center shrink-0 shadow-xs relative">
+                <img id="admin-img-preview" src="" alt="معاينة" class="w-full h-full object-cover hidden" />
+                <div id="admin-img-placeholder" class="text-center p-2 text-cozy-mocha">
+                  <i class="fa-regular fa-image text-2xl mb-1 block"></i>
+                  <span class="text-[11px]">معاينة الصورة</span>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-3">
+                <label class="w-full flex items-center justify-center gap-2 bg-cozy-terracotta hover:opacity-95 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl text-sm cursor-pointer shadow-xs transition">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>اختيار صورة من الموبايل</span>
+                  <input type="file" id="iphone-photo-input" accept="image/*" onchange="handlePhotoFileSelect(event)" class="hidden" />
+                </label>
+                <p id="image-compress-status" class="text-[11px] text-emerald-700 font-bold hidden"></p>
+                <p class="text-[11px] text-cozy-mocha">يتم تصغير وضغط الصورة تلقائياً لتظهر عند العميل في أجزاء من الثانية.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">اسم الموديل *</label>
+            <input type="text" id="product-name" required placeholder="مثال: بيجامة كاجوال قطن اوفر سايز - كود 105"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">الوصف ونوع الخامة</label>
+            <textarea id="product-desc" rows="2" placeholder="مثال: خامة قطن ميلتون ناعم مريح جداً في اللبس"
+                      class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-cozy-espresso mb-1">المقاسات المتاحة (افصل بينهم بفاصلة)</label>
+              <input type="text" id="product-sizes" value="M, L, XL, XXL" placeholder="M, L, XL, XXL"
+                     class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" dir="ltr" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-cozy-espresso mb-1">الألوان المتاحة (افصل بينهم بفاصلة)</label>
+              <input type="text" id="product-colors" value="بيج, أسود, كشمير" placeholder="بيج, أسود, زيتوني"
+                     class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
+            <div>
+              <label class="block text-xs font-bold text-cozy-espresso mb-1">السعر (اختياري)</label>
+              <input type="text" id="product-price" placeholder="مثال: 650 ج.م (أو اتركه فارغاً)"
+                     class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+            </div>
+            <div class="flex items-center gap-2.5 pt-2 sm:pt-5">
+              <input type="checkbox" id="product-visible" checked class="w-5 h-5 accent-cozy-espresso rounded cursor-pointer" />
+              <label for="product-visible" class="text-xs font-bold text-cozy-espresso cursor-pointer">إظهار الموديل للعملاء فوراً</label>
+            </div>
+          </div>
+
+          <button type="submit" id="save-product-btn"
+                  class="w-full bg-cozy-espresso hover:bg-cozy-mocha active:scale-[0.99] text-white font-bold py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm sm:text-base transition cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span id="save-btn-text">نشر الموديل الآن في موقع العميل</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 2: MANAGE EXISTING MODELS -->
+      <section id="admin-tab-manage" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 border border-cozy-sand shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-cozy-espresso">الموديلات المعروضة حالياً</h2>
+              <p class="text-xs text-cozy-mocha">يمكنك تعديل أو حذف أي موديل فوراً</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetToDefaultSamples()" class="bg-cozy-bg hover:bg-cozy-sand text-cozy-mocha text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">
+                استعادة الافتراضي
+              </button>
+              <button onclick="switchAdminTab('add')" class="bg-cozy-terracotta text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+                + موديل جديد
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-products-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STORE SETTINGS & PASSWORD -->
+      <section id="admin-tab-settings" class="hidden space-y-5">
+        <form onsubmit="saveStoreSettings(event)" class="bg-white rounded-3xl p-5 sm:p-6 border border-cozy-sand shadow-xs space-y-4">
+          <h2 class="text-lg font-extrabold text-cozy-espresso pb-2 border-b border-cozy-sand">إعدادات المتجر والواتساب</h2>
+          
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">شريط الإعلان أعلى صفحة العميل</label>
+            <input type="text" id="setting-announcement"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">رقم واتساب استقبال الطلبات (بالصيغة الدولية بدون +)</label>
+            <input type="text" id="setting-whatsapp" value="201155217500" placeholder="201155217500"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" dir="ltr" />
+          </div>
+
+          <button type="submit" class="w-full bg-cozy-espresso text-white font-bold py-3 rounded-2xl text-sm shadow-xs cursor-pointer">
+            حفظ إعدادات المتجر
+          </button>
+        </form>
+
+        <form onsubmit="changeAdminPassword(event)" class="bg-white rounded-3xl p-5 sm:p-6 border border-cozy-sand shadow-xs space-y-4">
+          <h2 class="text-lg font-extrabold text-cozy-espresso pb-2 border-b border-cozy-sand">تغيير باسورد لوحة التحكم</h2>
+          
+          <div>
+            <label class="block text-xs font-bold text-cozy-espresso mb-1">الباسورد الجديد (4 أحرف أو أرقام على الأقل)</label>
+            <input type="password" id="new-admin-pass" minlength="4" required placeholder="أدخل الباسورد الجديد"
+                   class="w-full bg-cozy-bg border border-cozy-taupe/70 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cozy-espresso" />
+          </div>
+
+          <button type="submit" class="w-full bg-cozy-terracotta text-white font-bold py-3 rounded-2xl text-sm shadow-xs cursor-pointer">
+            تحديث كلمة المرور
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-confirm-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl animate-fade">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-cozy-espresso mb-1">حذف الموديل نهائياً؟</h3>
+      <p class="text-xs text-cozy-mocha mb-5">سيتم إزالة هذا الموديل من صفحة العميل فوراً.</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeDeleteModal()" class="flex-1 bg-cozy-bg text-cozy-espresso font-bold py-2.5 rounded-xl text-sm cursor-pointer">إلغاء</button>
+        <button id="confirm-delete-btn" class="flex-1 bg-rose-600 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INSTANT ZERO-LATENCY STORE ENGINE (INLINE SVG + LOCALSTORAGE)
+  ========================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      PRODUCTS: 'cozymood_products_v2',
+      SETTINGS: 'cozymood_settings_v2',
+      ADMIN_PASS: 'cozymood_admin_pass_v2'
+    };
+
+    function createFashionIllustrationDataUri({ bgStart, bgEnd, garmentFill, garmentStroke, accentColor, styleType, codeLabel }) {
+      let garmentSvg = '';
+      if (styleType === 'sweatshirt') {
+        garmentSvg = `
+          <path d="M115 115 L155 95 Q200 112 245 95 L285 115 L325 225 L282 240 L262 175 L262 340 L138 340 L138 175 L118 240 L75 225 Z" fill="${garmentFill}" stroke="${garmentStroke}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M162 98 Q200 122 238 98" fill="none" stroke="${garmentStroke}" stroke-width="4" stroke-linecap="round"/>
+          <rect x="138" y="322" width="124" height="18" rx="6" fill="${accentColor}" opacity="0.45"/>
+          <path d="M185 165 Q200 152 215 165 Q200 182 185 165 Z" fill="${accentColor}"/>
+        `;
+      } else if (styleType === 'twopiece') {
+        garmentSvg = `
+          <path d="M125 95 L165 80 Q200 94 235 80 L275 95 L305 180 L270 192 L254 142 L254 220 L146 220 L146 142 L130 192 L95 180 Z" fill="${garmentFill}" stroke="${garmentStroke}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M150 228 L250 228 L266 375 L212 375 L200 280 L188 375 L134 375 Z" fill="${garmentFill}" stroke="${garmentStroke}" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="150" y1="242" x2="250" y2="242" stroke="${accentColor}" stroke-width="5"/>
+        `;
+      } else if (styleType === 'cardigan') {
+        garmentSvg = `
+          <path d="M120 105 L168 88 L200 155 L232 88 L280 105 L315 245 L278 256 L258 175 L258 355 L142 355 L142 175 L122 256 L85 245 Z" fill="${garmentFill}" stroke="${garmentStroke}" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="200" y1="155" x2="200" y2="355" stroke="${garmentStroke}" stroke-width="3.5"/>
+          <circle cx="200" cy="195" r="5" fill="${accentColor}"/>
+          <circle cx="200" cy="235" r="5" fill="${accentColor}"/>
+          <circle cx="200" cy="275" r="5" fill="${accentColor}"/>
+          <circle cx="200" cy="315" r="5" fill="${accentColor}"/>
+        `;
+      } else {
+        garmentSvg = `
+          <path d="M160 95 Q200 52 240 95 Q232 122 200 122 Q168 122 160 95 Z" fill="${accentColor}" opacity="0.55" stroke="${garmentStroke}" stroke-width="3.5"/>
+          <path d="M115 118 L160 98 Q200 116 240 98 L285 118 L322 230 L280 242 L262 178 L262 345 L138 345 L138 178 L120 242 L78 230 Z" fill="${garmentFill}" stroke="${garmentStroke}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M162 255 L238 255 L246 318 L154 318 Z" fill="${accentColor}" opacity="0.28" stroke="${garmentStroke}" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="188" y1="116" x2="188" y2="162" stroke="${garmentStroke}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="212" y1="116" x2="212" y2="162" stroke="${garmentStroke}" stroke-width="3" stroke-linecap="round"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgStart}"/>
+            <stop offset="100%" stop-color="${bgEnd}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="480" fill="url(#bg)"/>
+        <circle cx="200" cy="225" r="145" fill="#FFFFFF" opacity="0.45"/>
+        ${garmentSvg}
+        <rect x="115" y="405" width="170" height="36" rx="18" fill="#FFFFFF" opacity="0.9"/>
+        <text x="200" y="428" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2C241E" text-anchor="middle">CoZy MooD • ${codeLabel}</text>
+      </svg>`;
+
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_MODELS = [
+      {
+        id: 'model_101',
+        name: 'بيجامة كاجوال قطن اوفر سايز — كود 101',
+        description: 'خامة قطن ناعم مبطن ومريح جداً للبيت والخروجات اليومية.',
+        sizes: ['M', 'L', 'XL', 'XXL'],
+        colors: ['بيج رملي', 'أسود', 'كشمير'],
+        price: '550 ج.م',
+        imageUrl: createFashionIllustrationDataUri({
+          bgStart: '#F5EFE6',
+          bgEnd: '#E8DFD1',
+          garmentFill: '#D6C3A9',
+          garmentStroke: '#5C4B3E',
+          accentColor: '#3B82F6',
+          styleType: 'sweatshirt',
+          codeLabel: '101'
+        }),
+        visible: true,
+        createdAt: 4
+      },
+      {
+        id: 'model_102',
+        name: 'طقم كوزي قطعتين مريح — كود 102',
+        description: 'تصميم عصري واسع بخامة عالية الجودة لا يتأثر بالغسيل.',
+        sizes: ['M', 'L', 'XL'],
+        colors: ['أزرق هادئ', 'أوف وايت', 'موكا'],
+        price: '780 ج.م',
+        imageUrl: createFashionIllustrationDataUri({
+          bgStart: '#EFF6FF',
+          bgEnd: '#DBEAFE',
+          garmentFill: '#93C5FD',
+          garmentStroke: '#1E3A8A',
+          accentColor: '#F472B6',
+          styleType: 'twopiece',
+          codeLabel: '102'
+        }),
+        visible: true,
+        createdAt: 3
+      },
+      {
+        id: 'model_103',
+        name: 'كارديجان تريكو ناعم — كود 103',
+        description: 'ملمس ناعم ودافئ يناسب الإطلالات الكاجوال الهادئة طوال اليوم.',
+        sizes: ['One Size', 'L', 'XL'],
+        colors: ['وردي ناعم', 'كريمي', 'بيبي بلو'],
+        price: '620 ج.م',
+        imageUrl: createFashionIllustrationDataUri({
+          bgStart: '#FDF2F8',
+          bgEnd: '#FCE7F3',
+          garmentFill: '#F9A8D4',
+          garmentStroke: '#831843',
+          accentColor: '#3B82F6',
+          styleType: 'cardigan',
+          codeLabel: '103'
+        }),
+        visible: true,
+        createdAt: 2
+      },
+      {
+        id: 'model_104',
+        name: 'هودي كوزي مود كلاسيك — كود 104',
+        description: 'قصة مريحة وعملية بخامة قطنية عالية الجودة وتفاصيل أنيقة.',
+        sizes: ['M', 'L', 'XL', 'XXL'],
+        colors: ['أوف وايت', 'رمادي فاتح', 'كحلي'],
+        price: '590 ج.م',
+        imageUrl: createFashionIllustrationDataUri({
+          bgStart: '#FAF7F2',
+          bgEnd: '#EFE8DD',
+          garmentFill: '#FFFFFF',
+          garmentStroke: '#2C241E',
+          accentColor: '#B86B4B',
+          styleType: 'hoodie',
+          codeLabel: '104'
+        }),
+        visible: true,
+        createdAt: 1
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      announcement: '✨ أهلاً بكِ في CoZy MooD — توصيل سريع لجميع المحافظات والمعاينة عند الاستلام ✨',
+      whatsapp: '201155217500'
+    };
+
+    let allProducts = [];
+    let storeSettings = { ...DEFAULT_SETTINGS };
+    let isAdminUnlocked = sessionStorage.getItem('cozymood_unlocked') === 'true';
+    let selectedOrderProduct = null;
+    let currentUploadedImageBase64 = '';
+    let pendingDeleteId = null;
+    const cardSelections = {};
+
+    function loadStoreData() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (savedProducts) {
+          const parsed = JSON.parse(savedProducts);
+          allProducts = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_MODELS];
+        } else {
+          allProducts = [...DEFAULT_MODELS];
+          localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(allProducts));
+        }
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          storeSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        }
+      } catch (e) {
+        allProducts = [...DEFAULT_MODELS];
+      }
+    }
+
+    function persistProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(allProducts));
+      } catch (e) {
+        showToast('مساحة التخزين ممتلئة، احذف موديلاً قديماً أو اختر صورة أصغر', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgColor = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-cozy-espresso' : 'bg-emerald-600');
+      const icon = type === 'error' ? 'fa-circle-exclamation' : (type === 'info' ? 'fa-circle-info' : 'fa-circle-check');
+
+      toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade pointer-events-auto`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    function applyStoreSettingsToUI() {
+      document.getElementById('announcement-text').textContent = storeSettings.announcement || DEFAULT_SETTINGS.announcement;
+      document.getElementById('setting-announcement').value = storeSettings.announcement || DEFAULT_SETTINGS.announcement;
+
+      const waNum = (storeSettings.whatsapp || '201155217500').replace(/[^0-9]/g, '');
+      document.getElementById('setting-whatsapp').value = waNum;
+
+      const waUrl = `https://wa.me/${waNum}`;
+      document.getElementById('header-wa-btn').href = waUrl;
+      document.getElementById('footer-wa-link').href = waUrl;
+      document.getElementById('empty-wa-btn').href = waUrl;
+
+      const localDisplay = waNum.startsWith('20') ? '0' + waNum.slice(2) : waNum;
+      document.getElementById('footer-wa-display').textContent = localDisplay;
+    }
+
+    function selectCardOption(productId, type, value, btnEl) {
+      if (!cardSelections[productId]) cardSelections[productId] = {};
+      cardSelections[productId][type] = value;
+
+      const group = btnEl.parentElement;
+      group.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('bg-cozy-espresso', 'text-white', 'border-cozy-espresso');
+        btn.classList.add('bg-cozy-bg', 'text-cozy-espresso', 'border-cozy-sand');
+      });
+      btnEl.classList.remove('bg-cozy-bg', 'border-cozy-sand');
+      btnEl.classList.add('bg-cozy-espresso', 'text-white', 'border-cozy-espresso');
+    }
+
+    function renderCustomerCatalog() {
+      const gridEl = document.getElementById('products-grid');
+      const emptyEl = document.getElementById('catalog-empty');
+      const countBadge = document.getElementById('models-count-badge');
+
+      const visibleProducts = allProducts.filter(p => p.visible !== false);
+      countBadge.textContent = `${visibleProducts.length} موديل متاح`;
+
+      if (visibleProducts.length === 0) {
+        gridEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      gridEl.innerHTML = visibleProducts.map(product => {
+        const hasPrice = product.price && String(product.price).trim() !== '';
+        const sizesList = Array.isArray(product.sizes) ? product.sizes : [];
+        const colorsList = Array.isArray(product.colors) ? product.colors : [];
+
+        return `
+          <article class="bg-white rounded-3xl border border-cozy-sand overflow-hidden shadow-xs hover:shadow-md transition flex flex-col animate-fade">
+            <div class="relative aspect-[4/5] bg-cozy-sand overflow-hidden">
+              <img src="${product.imageUrl}"
+                   alt="${escapeHtml(product.name)}"
+                   class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              ${hasPrice ? `
+                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-cozy-espresso font-extrabold text-xs px-3 py-1.5 rounded-xl shadow-xs border border-cozy-sand">
+                  ${escapeHtml(product.price)}
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-extrabold text-cozy-espresso leading-snug mb-1">
+                  ${escapeHtml(product.name)}
+                </h4>
+                ${product.description ? `
+                  <p class="text-xs text-cozy-mocha leading-relaxed mb-3 line-clamp-2">
+                    ${escapeHtml(product.description)}
+                  </p>
+                ` : ''}
+
+                <div class="space-y-2 mb-4">
+                  ${sizesList.length > 0 ? `
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[11px] font-bold text-cozy-mocha ml-1">المقاس:</span>
+                      ${sizesList.map(s => {
+                        const isSelected = (cardSelections[product.id]?.size || sizesList[0]) === s;
+                        return `<button type="button" onclick="selectCardOption('${product.id}', 'size', '${escapeHtml(s)}', this)"
+                                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${isSelected ? 'bg-cozy-espresso text-white border-cozy-espresso' : 'bg-cozy-bg text-cozy-espresso border-cozy-sand hover:border-cozy-taupe'}" dir="ltr">${escapeHtml(s)}</button>`;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                  ${colorsList.length > 0 ? `
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[11px] font-bold text-cozy-mocha ml-1">اللون:</span>
+                      ${colorsList.map(c => {
+                        const isSelected = (cardSelections[product.id]?.color || colorsList[0]) === c;
+                        return `<button type="button" onclick="selectCardOption('${product.id}', 'color', '${escapeHtml(c)}', this)"
+                                        class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer ${isSelected ? 'bg-cozy-espresso text-white border-cozy-espresso' : 'bg-cozy-bg text-cozy-espresso border-cozy-sand hover:border-cozy-taupe'}">${escapeHtml(c)}</button>`;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <button onclick="openOrderModal('${product.id}')"
+                      class="w-full bg-cozy-espresso hover:bg-cozy-mocha active:scale-[0.98] text-white font-bold py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                <span>اطلب هذا الموديل الآن</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openOrderModal(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) return;
+      selectedOrderProduct = product;
+
+      document.getElementById('order-modal-img').src = product.imageUrl;
+      document.getElementById('order-modal-title').textContent = product.name;
+      document.getElementById('order-modal-desc').textContent = product.description || 'موديل مميز من CoZy MooD';
+
+      const priceBadge = document.getElementById('order-modal-price');
+      if (product.price && String(product.price).trim() !== '') {
+        priceBadge.textContent = product.price;
+        priceBadge.classList.remove('hidden');
+      } else {
+        priceBadge.classList.add('hidden');
+      }
+
+      const sizeSelect = document.getElementById('order-size');
+      const sizes = (product.sizes && product.sizes.length) ? product.sizes : ['M', 'L', 'XL'];
+      sizeSelect.innerHTML = sizes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (cardSelections[productId]?.size) {
+        sizeSelect.value = cardSelections[productId].size;
+      }
+
+      const colorSelect = document.getElementById('order-color');
+      const colors = (product.colors && product.colors.length) ? product.colors : ['نفس لون الصورة'];
+      colorSelect.innerHTML = colors.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (cardSelections[productId]?.color) {
+        colorSelect.value = cardSelections[productId].color;
+      }
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function detectCustomerLocation() {
+      const btn = document.getElementById('detect-gps-btn');
+      const btnIcon = document.getElementById('gps-btn-icon');
+      const btnText = document.getElementById('gps-btn-text');
+      const locInput = document.getElementById('order-customer-location');
+      const statusMsg = document.getElementById('gps-status-msg');
+
+      if (!navigator.geolocation) {
+        statusMsg.textContent = 'المتصفح لا يدعم تحديد الموقع تلقائياً، يمكنك كتابة أقرب علامة مميزة أو لصق رابط الخريطة في الخانة أعلاه.';
+        statusMsg.className = 'text-[11px] text-amber-700 font-semibold block';
+        locInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btnIcon.className = 'fa-solid fa-circle-notch fa-spin text-cozy-terracotta text-sm';
+      btnText.textContent = 'جاري تحديد موقعك بدقة...';
+      statusMsg.classList.add('hidden');
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+
+          locInput.value = mapsUrl;
+          btn.disabled = false;
+          btnIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
+          btnText.textContent = 'تم تحديد اللوكيشن بنجاح ✓';
+          statusMsg.textContent = 'تم وضع رابط Google Maps الفعلي لمندوب الشحن، ويمكنك إضافة أي ملاحظة بجانبه.';
+          statusMsg.className = 'text-[11px] text-emerald-700 font-semibold block';
+          showToast('تم تحديد موقعك بنجاح لمندوب الشحن 📍');
+        },
+        (error) => {
+          btn.disabled = false;
+          btnIcon.className = 'fa-solid fa-location-crosshairs text-cozy-terracotta text-sm';
+          btnText.textContent = 'تحديد موقعي الحالي تلقائياً (GPS) 📍';
+
+          let reason = 'تعذر الوصول للموقع تلقائياً؛ اكتبي أقرب علامة مميزة لمندوب الشحن أو الصقي رابط خرائط جوجل أعلاه.';
+          if (error && error.code === 1) {
+            reason = 'تم رفض إذن الموقع؛ اكتبي أقرب علامة مميزة لمندوب الشحن أو الصقي رابط خرائط جوجل أعلاه.';
+          }
+          statusMsg.textContent = reason;
+          statusMsg.className = 'text-[11px] text-amber-800 font-semibold block';
+          locInput.focus();
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function submitWhatsAppOrder(e) {
+      e.preventDefault();
+      if (!selectedOrderProduct) return;
+
+      const size = document.getElementById('order-size').value;
+      const color = document.getElementById('order-color').value;
+      const custName = document.getElementById('order-customer-name').value.trim();
+      const custPhone = document.getElementById('order-customer-phone').value.trim();
+      const custAltPhone = document.getElementById('order-customer-alt-phone').value.trim();
+      const custLocation = document.getElementById('order-customer-location').value.trim();
+      const custAddress = document.getElementById('order-customer-address').value.trim();
+
+      const priceLine = (selectedOrderProduct.price && selectedOrderProduct.price.trim())
+        ? `\n💰 السعر: ${selectedOrderProduct.price}`
+        : '';
+
+      const altPhoneLine = custAltPhone
+        ? `\n📞 رقم بديل: ${custAltPhone}`
+        : '';
+
+      const locationLine = custLocation
+        ? `\n🗺️ اللوكيشن / علامة مميزة للمندوب: ${custLocation}`
+        : '';
+
+      const message =
+`أهلاً CoZy MooD عاوزة أطلب الموديل ده:
+👗 الموديل: ${selectedOrderProduct.name}
+📏 المقاس: ${size}
+🎨 اللون: ${color}${priceLine}
+
+👤 الاسم: ${custName}
+📱 الموبايل: ${custPhone}${altPhoneLine}
+📍 العنوان: ${custAddress}${locationLine}
+
+✨ (متاح المعاينة عند الاستلام — التوصيل خلال 1 إلى 4 أيام)`;
+
+      const cleanWa = (storeSettings.whatsapp || '201155217500').replace(/[^0-9]/g, '');
+      const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;
+
+      closeOrderModal();
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function switchView(viewName) {
+      const customerView = document.getElementById('customer-view');
+      const adminView = document.getElementById('admin-view');
+
+      if (viewName === 'admin') {
+        customerView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        updateAuthGateUI();
+      } else {
+        adminView.classList.add('hidden');
+        customerView.classList.remove('hidden');
+        renderCustomerCatalog();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAuthGateUI() {
+      const authGate = document.getElementById('admin-auth-gate');
+      const dashboard = document.getElementById('admin-dashboard');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+      const savedPass = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS);
+
+      if (isAdminUnlocked && savedPass) {
+        authGate.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        renderAdminProductsList();
+        return;
+      }
+
+      authGate.classList.remove('hidden');
+      dashboard.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+
+      const setupForm = document.getElementById('admin-setup-form');
+      const loginForm = document.getElementById('admin-login-form');
+
+      if (!savedPass) {
+        setupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      } else {
+        setupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminSetup(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('setup-pass-1').value;
+      const p2 = document.getElementById('setup-pass-2').value;
+
+      if (p1 !== p2) {
+        showToast('كلمتا المرور غير متطابقتين!', 'error');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, p1);
+      isAdminUnlocked = true;
+      sessionStorage.setItem('cozymood_unlocked', 'true');
+      showToast('تم حفظ الباسورد وفتح لوحة التحكم بنجاح!');
+      updateAuthGateUI();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('login-pass-input').value;
+      const savedPass = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS);
+
+      if (inputPass === savedPass) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem('cozymood_unlocked', 'true');
+        document.getElementById('login-pass-input').value = '';
+        showToast('أهلاً بك في لوحة تحكم CoZy MooD');
+        updateAuthGateUI();
+      } else {
+        showToast('كلمة المرور غير صحيحة!', 'error');
+      }
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem('cozymood_unlocked');
+      showToast('تم قفل لوحة التحكم', 'info');
+      updateAuthGateUI();
+    }
+
+    function togglePassVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function switchAdminTab(tabName) {
+      ['add', 'manage', 'settings'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const sec = document.getElementById(`admin-tab-${t}`);
+        if (t === tabName) {
+          btn.classList.add('bg-cozy-espresso', 'text-white');
+          btn.classList.remove('text-cozy-mocha', 'hover:bg-cozy-bg');
+          sec.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-cozy-espresso', 'text-white');
+          btn.classList.add('text-cozy-mocha', 'hover:bg-cozy-bg');
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function handlePhotoFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('image-compress-status');
+      statusEl.textContent = 'جاري تصغير وضغط الصورة لتعمل بسرعة فائقة...';
+      statusEl.classList.remove('hidden');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 650;
+          const MAX_HEIGHT = 820;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+          } else {
+            if (height > MAX_HEIGHT) {
+              width *= MAX_HEIGHT / height;
+              height = MAX_HEIGHT;
+            }
+          }
+
+          canvas.width = Math.round(width);
+          canvas.height = Math.round(height);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          currentUploadedImageBase64 = compressedDataUrl;
+
+          const preview = document.getElementById('admin-img-preview');
+          const placeholder = document.getElementById('admin-img-placeholder');
+          preview.src = compressedDataUrl;
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+
+          statusEl.textContent = '✓ تم ضغط وتجهيز الصورة بنجاح!';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductToStore(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+
+      if (!currentUploadedImageBase64) {
+        showToast('من فضلك اختر صورة للموديل من الموبايل أولاً', 'error');
+        return;
+      }
+
+      const name = document.getElementById('product-name').value.trim();
+      const description = document.getElementById('product-desc').value.trim();
+      const sizes = document.getElementById('product-sizes').value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const colors = document.getElementById('product-colors').value.split(/[,،]/).map(c => c.trim()).filter(Boolean);
+      const price = document.getElementById('product-price').value.trim();
+      const visible = document.getElementById('product-visible').checked;
+
+      if (editId) {
+        const idx = allProducts.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          allProducts[idx] = { ...allProducts[idx], name, description, sizes, colors, price, imageUrl: currentUploadedImageBase64, visible };
+        }
+        showToast('تم حفظ التعديل وتحديث صفحة العميل فوراً!');
+      } else {
+        const newProduct = {
+          id: 'model_' + Date.now(),
+          name,
+          description,
+          sizes,
+          colors,
+          price,
+          imageUrl: currentUploadedImageBase64,
+          visible,
+          createdAt: Date.now()
+        };
+        allProducts.unshift(newProduct);
+        showToast('تم نشر الموديل الجديد في صفحة العميل فوراً!');
+      }
+
+      persistProducts();
+      renderCustomerCatalog();
+      renderAdminProductsList();
+      resetProductForm();
+      switchAdminTab('manage');
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-editor-form').reset();
+      document.getElementById('edit-product-id').value = '';
+      currentUploadedImageBase64 = '';
+      document.getElementById('admin-img-preview').classList.add('hidden');
+      document.getElementById('admin-img-placeholder').classList.remove('hidden');
+      document.getElementById('image-compress-status').classList.add('hidden');
+      document.getElementById('form-section-title').textContent = 'إضافة موديل جديد';
+      document.getElementById('save-btn-text').textContent = 'نشر الموديل الآن في موقع العميل';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function editExistingProduct(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('edit-product-id').value = product.id;
+      document.getElementById('product-name').value = product.name || '';
+      document.getElementById('product-desc').value = product.description || '';
+      document.getElementById('product-sizes').value = Array.isArray(product.sizes) ? product.sizes.join(', ') : '';
+      document.getElementById('product-colors').value = Array.isArray(product.colors) ? product.colors.join(', ') : '';
+      document.getElementById('product-price').value = product.price || '';
+      document.getElementById('product-visible').checked = product.visible !== false;
+
+      currentUploadedImageBase64 = product.imageUrl;
+      const preview = document.getElementById('admin-img-preview');
+      const placeholder = document.getElementById('admin-img-placeholder');
+      preview.src = product.imageUrl;
+      preview.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+
+      document.getElementById('form-section-title').textContent = 'تعديل بيانات وصورة الموديل';
+      document.getElementById('save-btn-text').textContent = 'حفظ التعديلات الآن';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      switchAdminTab('add');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleProductVisibility(productId) {
+      const idx = allProducts.findIndex(p => p.id === productId);
+      if (idx === -1) return;
+      allProducts[idx].visible = allProducts[idx].visible === false ? true : false;
+      persistProducts();
+      renderCustomerCatalog();
+      renderAdminProductsList();
+      showToast(allProducts[idx].visible ? 'تم إظهار الموديل للعملاء' : 'تم إخفاء الموديل مؤقتاً', 'info');
+    }
+
+    function promptDeleteProduct(productId) {
+      pendingDeleteId = productId;
+      const modal = document.getElementById('delete-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('delete-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      allProducts = allProducts.filter(p => p.id !== pendingDeleteId);
+      persistProducts();
+      renderCustomerCatalog();
+      renderAdminProductsList();
+      showToast('تم حذف الموديل نهائياً');
+      closeDeleteModal();
+    });
+
+    function resetToDefaultSamples() {
+      allProducts = [...DEFAULT_MODELS];
+      persistProducts();
+      renderCustomerCatalog();
+      renderAdminProductsList();
+      showToast('تمت استعادة الموديلات الافتراضية الأربعة');
+    }
+
+    function renderAdminProductsList() {
+      const listEl = document.getElementById('admin-products-list');
+      const countEl = document.getElementById('admin-models-count');
+      if (!listEl) return;
+
+      countEl.textContent = allProducts.length;
+
+      if (allProducts.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-cozy-mocha py-8">لا توجد موديلات مضافة حتى الآن.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = allProducts.map(p => {
+        const isVisible = p.visible !== false;
+        return `
+          <div class="flex items-center gap-3 bg-cozy-bg p-3 rounded-2xl border border-cozy-sand">
+            <img src="${p.imageUrl}"
+                 class="w-16 h-20 object-cover rounded-xl bg-white shrink-0 ${!isVisible ? 'opacity-50 grayscale' : ''}" />
+            
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h4 class="font-bold text-sm text-cozy-espresso truncate">${escapeHtml(p.name)}</h4>
+                ${!isVisible ? `<span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold shrink-0">مخفي</span>` : ''}
+              </div>
+              <p class="text-[11px] text-cozy-mocha truncate mt-0.5">
+                ${Array.isArray(p.sizes) && p.sizes.length ? 'المقاسات: ' + p.sizes.join(', ') : ''}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <button onclick="editExistingProduct('${p.id}')"
+                        class="bg-cozy-espresso text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer">
+                  <i class="fa-solid fa-pen"></i> تعديل
+                </button>
+                <button onclick="toggleProductVisibility('${p.id}')"
+                        class="bg-white border border-cozy-taupe text-cozy-espresso text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">
+                  ${isVisible ? '<i class="fa-solid fa-eye-slash"></i> إخفاء' : '<i class="fa-solid fa-eye"></i> إظهار'}
+                </button>
+                <button onclick="promptDeleteProduct('${p.id}')"
+                        class="bg-rose-50 text-rose-600 text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveStoreSettings(e) {
+      e.preventDefault();
+      const announcement = document.getElementById('setting-announcement').value.trim();
+      const whatsapp = document.getElementById('setting-whatsapp').value.trim().replace(/[^0-9]/g, '');
+
+      storeSettings = { announcement, whatsapp };
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(storeSettings));
+      applyStoreSettingsToUI();
+      showToast('تم حفظ إعدادات المتجر بنجاح!');
+    }
+
+    function changeAdminPassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('new-admin-pass').value;
+      if (newPass.length < 4) {
+        showToast('يجب أن يكون الباسورد 4 أحرف على الأقل', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, newPass);
+      document.getElementById('new-admin-pass').value = '';
+      showToast('تم تحديث باسورد لوحة التحكم بنجاح!');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    loadStoreData();
+    applyStoreSettingsToUI();
+    renderCustomerCatalog();
+  </script>
+</body>
+</html>
